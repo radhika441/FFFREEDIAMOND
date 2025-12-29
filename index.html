@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redeem Kode</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#0b0b0b;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.popup{
+  width:340px;
+  background:#151515;
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 0 20px rgba(0,255,255,.3);
+  animation:fadeIn .4s ease;
+}
+
+@keyframes fadeIn{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.popup h2{
+  text-align:center;
+  color:#00ffff;
+  margin-bottom:15px;
+  font-size:18px;
+  line-height:1.2;
+}
+
+.code-box{
+  background:#1f1f1f;
+  border-radius:10px;
+  padding:10px;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.code-text{
+  color:#fff;
+  font-size:13px;
+  word-break:break-all;
+  display:none;
+  opacity:0;
+  transition:opacity 0.5s ease, text-shadow 0.8s ease;
+}
+
+.copy-btn, .open-btn{
+  background:#00ffff;
+  border:none;
+  border-radius:8px;
+  padding:6px 10px;
+  font-size:12px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-left:5px;
+}
+
+.copy-btn:active, .open-btn:active{
+  transform:scale(.95);
+}
+
+.info{
+  text-align:center;
+  color:#aaa;
+  font-size:12px;
+  margin-top:10px;
+}
+
+.desc{
+  text-align:center;
+  color:#00ffff;
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.3;
+}
+
+.desc a{
+  color:#00ffea;
+  text-decoration:none;
+  word-break:break-all;
+}
+
+.desc a:hover{
+  text-decoration:underline;
+}
+
+/* Efek glow pada kode */
+.glow{
+  text-shadow: 0 0 8px #00ffff, 0 0 12px #00ffff, 0 0 16px #00ffff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="popup">
+  <h2>REDEEM KODE DIAMONDFFGRATIS TERSEDIA 5</h2>
+
+  <div class="code-box">
+    <span class="code-text" id="code1">Rtzhv2000jDiall</span>
+    <div>
+      <button class="open-btn" id="open1" onclick="showCode(1)">Buka</button>
+      <button class="copy-btn" onclick="copyText('code1')">Salin</button>
+    </div>
+  </div>
+
+  <div class="code-box">
+    <span class="code-text" id="code2">qX60.00JXYv</span>
+    <div>
+      <button class="open-btn" id="open2" onclick="showCode(2)">Buka</button>
+      <button class="copy-btn" onclick="copyText('code2')">Salin</button>
+    </div>
+  </div>
+
+  <div class="code-box">
+    <span class="code-text" id="code3">UdtV10.000pk</span>
+    <div>
+      <button class="open-btn" id="open3" onclick="showCode(3)">Buka</button>
+      <button class="copy-btn" onclick="copyText('code3')">Salin</button>
+    </div>
+  </div>
+
+  <div class="code-box">
+    <span class="code-text" id="code4">20.00d0kchaxx</span>
+    <div>
+      <button class="open-btn" id="open4" onclick="showCode(4)">Buka</button>
+      <button class="copy-btn" onclick="copyText('code4')">Salin</button>
+    </div>
+  </div>
+
+  <div class="code-box">
+    <span class="code-text" id="code5">Ogggh50000jacptbXX</span>
+    <div>
+      <button class="open-btn" id="open5" onclick="showCode(5)">Buka</button>
+      <button class="copy-btn" onclick="copyText('code5')">Salin</button>
+    </div>
+  </div>
+
+  <div class="info">Klik tombol Salin untuk menyalin kode</div>
+
+  <div class="desc">
+    Kalo Sudah Salin Kode, Silahkan Pergi Ke Situs Redeem Ini: 
+    <a href="https://radhika441.github.io/FFDIAMONDFREE/" target="_blank">
+      https://radhika441.github.io/FFDIAMONDFREE/
+    </a>
+  </div>
+</div>
+
+<script>
+let lastOpened = 0;
+
+function showCode(num){
+  if(num === lastOpened + 1){
+    const codeElem = document.getElementById('code' + num);
+    const openBtn = document.getElementById('open' + num);
+    codeElem.style.display = 'inline';
+    setTimeout(()=>{ 
+      codeElem.style.opacity = '1'; 
+      codeElem.classList.add('glow'); // Tambahkan efek glow
+    }, 50);
+    openBtn.textContent = 'Terbuka'; // Ubah teks tombol
+    openBtn.disabled = true; // Disable tombol
+    lastOpened = num;
+  } else {
+    alert("Silahkan buka kode secara berurutan!");
+  }
+}
+
+function copyText(id){
+  const codeElem = document.getElementById(id);
+  if(codeElem.style.display === 'none'){
+    alert("Silahkan buka kode terlebih dahulu!");
+    return;
+  }
+  navigator.clipboard.writeText(codeElem.textContent).then(()=>{
+    alert("Kode berhasil disalin!");
+  });
+}
+</script>
+
+</body>
+      </html>
